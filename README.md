@@ -42,7 +42,7 @@ For Firefox, or to run it from source, see [Develop](#develop).
 
 ## Use
 
-- Right-click a code field → **Fill code with OTP Grabber**, or press **Alt+Shift+O**
+- Right-click a code field → **Fill code with OTP Grabber**, or press **Alt+Shift+O** (**⌥⇧O** on Mac)
 - Or open the popup to see recent codes, then **Copy** / **Fill**
 
 - **Suggest codes in fields** (on by default, switch in the popup's Settings): a Bitwarden-style dropdown under detected
