@@ -51,8 +51,13 @@ For Firefox, or to run it from source, see [Develop](#develop).
 It keeps checking for about 60 seconds, so you can click it right after "Send code".
 If the email's sender doesn't match the site you're on, it asks before filling (anti-phishing). That holds for the
 shortcut, the right-click menu, the popup's **Fill** and the dropdown. "Matches" means the same registrable domain
-(`mail.github.com` ↔ `github.com`); the same name elsewhere (`github.io`, `github.co`) does not match. Sites that send
-codes from another domain are listed in the remote `senderAliases`.
+(`mail.github.com` ↔ `github.com`); the same name on `.com` and a country domain also counts (`amazon.com` ↔ `amazon.de`), because
+many shops mail from one and run on the other. So if someone else owns a brand's country domain, OTP Grabber won't warn
+there. Other endings (`github.io`, `github.co`) don't match. Sites that send codes from another domain are listed in the
+remote `senderAliases`.
+
+A click on the dropdown or on "Fill it anyway?" counts only if it has been visible, uncovered and in place for a moment
+(0.5 to 1 second), so a page can't hide it or slide it under your mouse.
 
 A code is marked used only after it really went into a field. Notices shown on the page never contain the code.
 
@@ -68,7 +73,8 @@ pnpm zip && pnpm zip:firefox   # store packages (+ sources zip for AMO)
 
 `pnpm zip` builds the Chrome Web Store package without the manifest `key` (the store assigns the ID),
 in `.output/chrome-mv3-store`, so it never replaces your unpacked dev build.
-`pnpm build` keeps the key, so the unpacked extension has the fixed ID the Outlook redirect URI needs.
+`pnpm build` uses the key in `.keys/` if you have one, so the unpacked extension keeps a fixed ID for the Outlook
+redirect URI. Without it, Chrome derives the ID from the folder.
 
 `make prod` builds `.output/chrome-mv3-prod` with the store's public key (`.keys/chrome-store-public-key.txt`,
 from the dashboard → Package → View public key), so it has the published ID `illbcbkjbmjkjgmnglihfmeihhgnhfkl`
@@ -89,7 +95,7 @@ All-sites access is accepted once in the install prompt (Firefox 128+ grants it 
 | `utils/extract.ts` | Finds the code in subject/preview, sender ↔ site matching |
 | `utils/codes.ts` | Caches fresh codes (10 min) in `storage.session`, picks the best one |
 | `entrypoints/background.ts` | Context menu, shortcut, polling, injects the fill script, answers messages (popup-only ones are checked by sender) |
-| `utils/pageInfo.ts` | How content scripts get the rules and blocked sites (they can't read the extension's storage, which holds Outlook tokens) |
+| `utils/pageInfo.ts` | How content scripts get the rules and blocked sites (in Chrome they can't read the extension's storage, which holds Outlook tokens) |
 | `utils/otpField.ts` | OTP field detection (0–100 score), split-box groups, React-safe filling |
 | `entrypoints/fill.content.ts` | Injected on demand (menu/shortcut/popup): fills the focused or best field |
 | `entrypoints/inline.content.ts` | Registered on all sites while suggestions are on (default): shows the dropdown on OTP fields |
@@ -99,7 +105,9 @@ All-sites access is accepted once in the install prompt (Firefox 128+ grants it 
 
 ## Limits
 
-- Only **unread** inbox emails, and only the subject + short preview. Codes seen once are cached, so opening the email afterwards is fine.
+- Gmail: only **unread** inbox emails, and only the subject + short preview. Codes seen once are cached, so opening the email afterwards is fine.
+- Outlook: recent emails in every folder, Junk included, read or unread. Previews stop at 255 characters, so for longer emails the text is read too.
+- A page can tell that the dropdown is open and, from its size, that a code arrived. It can't read the code or the sender.
 - The Atom feed is unofficial; Google could change it.
 
 ## Rules updated without a release
@@ -117,7 +125,7 @@ the published extension uses the project's own server. Invalid or unsafe regexes
 - Data only. Nothing downloaded is run as code, and every field is validated (`parseConfig`).
 - The request carries only the extension version: no codes, emails, accounts or browsing data, no cookies.
   Like any web request, the server sees the IP address and browser; nothing links it to a user.
-- Patterns are limited to a shape that can't freeze a page (no `(a+)+`, few `*`/`+`, counts up to 20, a cap on how
+- Patterns are limited to a shape that can't freeze a page (no `(a+)+`, one `*`/`+`, or two in separate lookaheads, counts up to 20, a cap on how
   many optional parts `?` / `{n,m}` can combine); others are dropped.
 - A site can list at most 10 sender-alias domains.
 - Numbers are editable too, each within fixed limits (`NUMBERS` in `utils/remoteConfig.ts`): `timing` (how long codes

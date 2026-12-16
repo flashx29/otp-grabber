@@ -5,6 +5,7 @@ import type { FillResult, PageMessage } from '@/utils/messages';
 import {
   deepActive, fillTarget, findTarget, hideToast, otpTargetFor, setFieldRules, setSiteSelectors, targetAt, toast, toastButtons, usable,
 } from '@/utils/otpField';
+import { CONFIRM_MS, guard } from '@/utils/guard';
 import { getPageInfo } from '@/utils/pageInfo';
 import { selectorsFor } from '@/utils/remoteConfig';
 
@@ -62,13 +63,24 @@ export default defineContentScript({
     // The code is not on the page yet: it is only sent here after "Fill".
     function confirmFill(id: string, sender: string) {
       const { el, body } = toast(`A code from ${sender} arrived, but that sender doesn't match this site. Fill it anyway?`, 0);
+      const watch = guard(el, { track: true });
+      const done = () => {
+        watch.stop();
+        el.remove();
+      };
       toastButtons(body, [
-        { label: 'Cancel', onClick: () => el.remove() },
+        { label: 'Cancel', onClick: done },
         {
           label: 'Fill',
           primary: true,
           onClick: () => {
-            el.remove();
+            const state = watch.check(CONFIRM_MS);
+            if (state === 'early') return; // it only just appeared, or the page moved it: click again
+            done();
+            if (state === 'hidden') {
+              toast('The question was covered or hidden by the page, so nothing was filled.', 5000);
+              return;
+            }
             browser.runtime.sendMessage({ type: 'otpg:confirmedFill', id }).catch(() => {});
           },
         },

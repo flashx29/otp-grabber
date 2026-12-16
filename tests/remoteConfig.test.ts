@@ -236,6 +236,12 @@ describe('review fixes', () => {
     expect(safePattern(builtIn, { needsGroup: true, maxUnbounded: 2 })).toBe(builtIn);
   });
 
+  it('two unbounded repeats pass only in separate lookaheads', () => {
+    expect(safePattern('([A-Z]+[A-Z]+!)', { needsGroup: true, maxUnbounded: 2 })).toBeUndefined();
+    expect(safePattern('(?=[A-Z]*[A-Z]*!)(\\d{6})', { needsGroup: true, maxUnbounded: 2 })).toBeUndefined();
+    expect(safePattern('(?=[A-Z]*\\d)([A-Z]+)', { needsGroup: true, maxUnbounded: 2 })).toBeUndefined();
+  });
+
   it('field patterns are case-insensitive', () => {
     document.body.innerHTML = '<input name="clave" maxlength="6" inputmode="numeric">';
     setFieldRules({ ...DEFAULT_CONFIG.field, strong: ['CLAVE'] });

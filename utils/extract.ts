@@ -133,15 +133,19 @@ const SHARED_HOSTS = new Set([
   'firebaseapp.com', 'appspot.com', 'herokuapp.com', 'azurewebsites.net', 'cloudfront.net', 'amazonaws.com',
   'blogspot.com', 'wordpress.com', 'wixsite.com', 'weebly.com', 'webflow.io', 'myshopify.com', 'glitch.me',
   'onrender.com', 'fly.dev', 'surge.sh', 'repl.co', 'replit.app', 'ngrok.io', 'ngrok.app', 'ngrok-free.app',
+  'tumblr.com', 'notion.site', 'carrd.co', 'framer.app', 'framer.website', 'square.site',
+  'azurestaticapps.net', 'trycloudflare.com', 'deno.dev', 'hf.space', 'streamlit.app', 'lovable.app',
+  // Pages and forms made by anyone, on a company's own domain.
+  'docs.google.com', 'sites.google.com', 'script.google.com',
 ]);
 
 /** "accounts.google.com" -> "google.com", "login.bank.co.uk" -> "bank.co.uk", "me.github.io" -> "me.github.io" */
 export function baseDomain(host: string, more: DomainRules = {}): string {
   const parts = host.toLowerCase().replace(/^www\./, '').split('.');
   // Longest shared host the name ends with (they can be any depth, e.g. "web.core.windows.net").
-  for (let i = 1; i < parts.length; i++) {
+  for (let i = 0; i < parts.length; i++) {
     const suffix = parts.slice(i).join('.');
-    if (SHARED_HOSTS.has(suffix) || more.sharedHosts?.includes(suffix)) return parts.slice(i - 1).join('.');
+    if (SHARED_HOSTS.has(suffix) || more.sharedHosts?.includes(suffix)) return parts.slice(Math.max(0, i - 1)).join('.');
   }
   const [second = '', tld = ''] = parts.slice(-2);
   const twoLevel =
@@ -152,6 +156,8 @@ export function baseDomain(host: string, more: DomainRules = {}): string {
 // Two-letter endings sold worldwide as "cool" domains rather than used as a country's site
 // (github.io, startup.ai, paypal.co), so a brand there is not the company's country site.
 const VANITY_TLDS = new Set([
+  // Cheap or free for anyone, rarely a company's country site.
+  'cf', 'ga', 'gq', 'ml', 'pw', 'su', 'tk',
   'ac', 'ai', 'cc', 'co', 'fm', 'gg', 'gl', 'im', 'io', 'la', 'ly', 'me', 'sh', 'so', 'to', 'tv', 'vc', 'ws',
 ]);
 
@@ -175,8 +181,10 @@ function sameBrandComAndCountry(a: string, b: string): boolean {
 }
 
 /**
- * Does the sender's domain belong to the site? Same domain, or amazon.com / amazon.de.
- * Other look-alikes (amazon.io, amazon.co) never match; other senders need a remote alias.
+ * Does the sender's domain belong to the site? Same domain, or the same name on .com and a country
+ * domain (a shop on brand.ro often mails from brand.com). That last part is a deliberate trade-off:
+ * someone else could own the country domain. Other look-alikes (amazon.io, amazon.co) never match;
+ * other senders need a remote alias.
  */
 export function senderMatchesSite(
   senderEmail: string,
@@ -186,7 +194,9 @@ export function senderMatchesSite(
   more: DomainRules = {},
 ): boolean {
   if (!siteHost) return false;
-  const senderDomain = senderEmail.split('@')[1]?.toLowerCase();
+  // After the last "@": a quoted name may contain one too ("a@github.com"@evil.com).
+  const at = senderEmail.lastIndexOf('@');
+  const senderDomain = at < 0 ? '' : senderEmail.slice(at + 1).toLowerCase();
   if (!senderDomain) return false;
   const a = baseDomain(senderDomain, more);
   const b = baseDomain(siteHost, more);

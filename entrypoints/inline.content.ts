@@ -1,11 +1,12 @@
 // Bitwarden-style inline menu: when the user focuses a field that looks like an
 // OTP field, show a small dropdown under it with recent codes from Gmail.
 //
-// Registered dynamically on all sites only after the user turns on
-// "Suggest codes in fields" (and grants all-sites access) in the popup.
+// Registered dynamically on all sites while "Suggest codes in fields" is on (the default;
+// switched off in the popup's Settings) and all-sites access is granted.
 //
 // The dropdown is an iframe of an extension page, so the page itself can never
 // read the codes listed in it. A code only enters the page when the user picks it.
+import { guard, pin, STEADY_MS, type Box, type Guard } from '@/utils/guard';
 import type { FillResult, PageMessage } from '@/utils/messages';
 import { attachOnTop, deepActive, fillTarget, otpTargetFor, setFieldRules, setSiteSelectors, toast, type Target } from '@/utils/otpField';
 import { getPageInfo } from '@/utils/pageInfo';
@@ -45,14 +46,11 @@ export default defineContentScript({
     let opening = 0; // bumps on every open/close, so a slow open() notices it was overtaken
     let height = 64;
     let compact = false;
+    let placed: Box | undefined; // where position() put the dropdown
+    let watch: Guard | undefined; // is it still there, and has it been for a moment?
     const dismissed = new WeakSet<HTMLInputElement>();
 
     await applyInfo();
-
-    /** Inline styles with !important: the page's stylesheets can't restyle (hide, shrink, fade) our element. */
-    function style(el: HTMLElement, props: Record<string, string>) {
-      for (const [k, v] of Object.entries(props)) el.style.setProperty(k, v, 'important');
-    }
 
     function width(r: { width: number }) {
       return compact ? WIDTH.compact : Math.max(WIDTH.min, Math.min(WIDTH.max, r.width));
@@ -65,35 +63,14 @@ export default defineContentScript({
       const wd = Math.min(width(r), innerWidth - 16);
       const left = Math.min(Math.max(8, r.left), innerWidth - wd - 8);
       const below = r.bottom + 4 + height <= innerHeight;
-      style(host, {
+      const top = below ? r.bottom + 4 : Math.max(8, r.top - height - 4);
+      placed = { left, top, width: wd, height };
+      pin(host, {
         left: `${left}px`,
-        top: `${below ? r.bottom + 4 : Math.max(8, r.top - height - 4)}px`,
+        top: `${top}px`,
         width: `${wd}px`,
         height: `${height}px`,
       });
-    }
-
-    /**
-     * Is our menu really in front of the user? A page could fade it, shrink it, clip it or put
-     * something over it, then trick a click into it. (The dropdown page checks this too, with the
-     * browser's own visibility tracking where available.)
-     */
-    function isShown(el: HTMLElement) {
-      const cs = getComputedStyle(el);
-      const op = (e: Element) => Number(getComputedStyle(e).opacity);
-      const plain = (v: string | undefined) => !v || v === 'none' || v === 'normal';
-      const r = el.getBoundingClientRect();
-      const extra = cs as unknown as Record<string, string | undefined>;
-      if (!(el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true)) return false;
-      if (op(el) < 0.9 || op(document.documentElement) < 0.9 || (document.body && op(document.body) < 0.9)) return false;
-      if (!plain(cs.filter) || !plain(cs.transform) || !plain(cs.clipPath) || !plain(extra.maskImage) || !plain(extra.mixBlendMode))
-        return false;
-      if (cs.visibility !== 'visible' || cs.pointerEvents === 'none') return false;
-      if (r.width < Math.min(WIDTH.compact, WIDTH.min, innerWidth - 16) - 2 || r.height < height - 2) return false; // shrunk
-      if (r.left < 0 || r.top < 0 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) return false; // pushed off screen
-      // Nothing of the page's sits on top of it (in the middle, at least).
-      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      return top === el;
     }
 
     function groupRect(inputs: HTMLInputElement[]) {
@@ -117,7 +94,8 @@ export default defineContentScript({
       const mine = ++opening;
       anchor = el;
       target = t;
-      const myNonce = crypto.randomUUID();
+      // Not crypto.randomUUID(): that doesn't exist on http:// pages.
+      const myNonce = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
       await browser.runtime.sendMessage({ type: 'otpg:inlineOpen', nonce: myNonce });
       // Focus moved on (or another open/close happened) while we waited: don't leave a stray dropdown.
       if (mine !== opening || !inTarget(deepActive(), t)) {
@@ -133,7 +111,7 @@ export default defineContentScript({
       compact = false;
 
       host = document.createElement('div');
-      style(host, {
+      pin(host, {
         all: 'initial',
         position: 'fixed',
         'z-index': '2147483647',
@@ -161,10 +139,14 @@ export default defineContentScript({
       shadow.append(f);
       attachOnTop(host, el);
       position();
+      if (host) watch = guard(host, { placed: () => placed });
     }
 
     function close() {
       opening++;
+      watch?.stop();
+      watch = undefined;
+      placed = undefined;
       host?.remove();
       host = frame = null;
       anchor = null;
@@ -240,11 +222,13 @@ export default defineContentScript({
       }
       if (msg.type === 'otpg:inlineFill') {
         const t = target;
-        const shown = !!host && isShown(host);
+        const shown = watch?.check(STEADY_MS) ?? 'hidden';
+        // It only just appeared here, or moved: maybe slid under the mouse. Leave it open; a second click fills.
+        if (shown === 'early') return sendResponse({ ok: false, reason: 'early' } satisfies FillResult);
         close();
         let res: FillResult;
         if (!t) res = { ok: false, reason: 'noField' };
-        else if (!shown) {
+        else if (shown === 'hidden') {
           res = { ok: false, reason: 'hidden' };
           toast('The code menu was covered or hidden by the page, so nothing was filled.', 5000);
         } else if (fillTarget(t, msg.code)) res = { ok: true };

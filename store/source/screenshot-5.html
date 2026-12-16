@@ -27,21 +27,21 @@ li span small{display:block;color:var(--dim);font-weight:500;font-size:16px;marg
 <div class="top">
   <div class="pill">🔒 Private by design</div>
   <h1>Codes <em>never leave</em> your browser</h1>
-  <p class="sub">OTP Grabber reads your codes and fills them in locally. And it won’t be fooled by a look-alike site.</p>
+  <p class="sub">OTP Grabber reads your codes and fills them in locally. And it asks first when the sender and the site don’t match.</p>
 </div>
 <div class="panels">
   <div class="p">
-    <h3><span class="b"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M10 1 L18 4 V10 C18 15 14.5 19 10 21 C5.5 19 2 15 2 10 V4 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 11 L9 14 L14 8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Only fills when the sender matches the site</h3>
-    <p>Before auto-filling, OTP Grabber checks that the email came from the site you’re signing in to.</p>
+    <h3><span class="b"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M10 1 L18 4 V10 C18 15 14.5 19 10 21 C5.5 19 2 15 2 10 V4 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 11 L9 14 L14 8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Checks the sender against the site</h3>
+    <p>Before filling, OTP Grabber compares the email’s sender with the site you’re signing in to.</p>
     <div class="row">
       <div><div class="from">Email from</div><div class="addr">noreply@northwind.example</div></div>
       <div class="arrow">→</div><div class="siteb">northwind.example</div>
-      <div class="res ok">✓ Sender matches — code is filled</div>
+      <div class="res ok">✓ Sender matches: one click fills it</div>
     </div>
     <div class="row">
       <div><div class="from">Email from</div><div class="addr">noreply@<span class="bad">northwind-login.example</span></div></div>
       <div class="arrow">→</div><div class="siteb">northwind.example</div>
-      <div class="res no">⚠ Different site — not auto-filled, flagged for you</div>
+      <div class="res no">⚠ Different site: asks you before filling</div>
     </div>
   </div>
   <div class="p">

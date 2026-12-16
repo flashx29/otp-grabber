@@ -171,7 +171,7 @@ const MAX_PATTERNS = 200;
  * A regex from the config, or undefined if it's unusable. Kept to a shape that can't
  * backtrack badly (it runs on every page and on every email):
  * - no quantified groups like (a+)+ or (a|a)*  ("?" after a group is fine);
- * - at most `maxUnbounded` of * + {n,}, so no \d*\d*\d*x chains;
+ * - one * + or {n,}; up to `maxUnbounded` when all of them sit in separate lookaheads, so no \d*\d*x chains;
  * - repeat counts {n,m} up to 20;
  * - the optional parts ("?" and {n,m}) can combine in at most MAX_AMBIGUITY ways, so no
  *   a?a?a?a?... or \w{0,20}\w{0,20}\w{0,20} chains;
@@ -185,7 +185,10 @@ export function safePattern(v: unknown, opts: { needsGroup?: boolean; maxUnbound
   // Skeleton: every escape and every [class] becomes one plain atom, so ")" or "+" inside them don't count.
   const skel = src.replace(/\\./g, 'E').replace(/\[[^\]]*\]/g, 'C');
   if (/\)[*+{]/.test(skel)) return;
-  if ((skel.match(/[*+]|\{\d+,\}/g) ?? []).length > (opts.maxUnbounded ?? 1)) return;
+  const unbounded = (s: string) => (s.match(/[*+]|\{\d+,\}/g) ?? []).length;
+  const ahead = skel.match(/\(\?[=!][^()]*\)/g) ?? [];
+  const apart = ahead.every((g) => unbounded(g) <= 1) && ahead.reduce((n, g) => n + unbounded(g), 0) === unbounded(skel);
+  if (unbounded(skel) > (apart ? (opts.maxUnbounded ?? 1) : 1)) return;
   for (const m of skel.matchAll(/\{(\d+)(?:,(\d*))?\}/g)) if (Number(m[1]) > 20 || Number(m[2] || 0) > 20) return;
   // "?" counts unless it opens a group "(?" or makes a quantifier lazy ("+?", "}?").
   let ways = 1;

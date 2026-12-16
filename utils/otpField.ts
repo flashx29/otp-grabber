@@ -1,4 +1,5 @@
 import { FIELD_SHAPE, type FieldScoreKey, type FieldShapeKey, type RemoteConfig } from './remoteConfig';
+import { pin } from './guard';
 // Detects one-time-code fields and fills them. Shared by the on-demand fill
 // script and the inline dropdown script.
 
@@ -382,10 +383,23 @@ export function toast(text: string, ms: number): { el: HTMLDivElement; body: HTM
   current?.remove();
   clearTimeout(timer);
   const el = document.createElement('div');
-  el.style.cssText =
+  pin(el, {
+    all: 'initial',
+    position: 'fixed',
+    'z-index': '2147483647',
+    display: 'block',
+    padding: '0',
+    border: '0',
+    background: 'transparent',
     // Top centre: chat bubbles and cookie bars usually sit in the bottom corners.
-    'all:initial;position:fixed;z-index:2147483647;margin:0;padding:0;border:0;background:transparent;' +
-    'inset:auto;top:16px;left:50%;transform:translateX(-50%);overflow:visible';
+    inset: '16px 0 auto 0',
+    width: 'fit-content',
+    margin: '0 auto',
+    overflow: 'visible',
+    opacity: '1',
+    visibility: 'visible',
+    'pointer-events': 'auto',
+  });
   const shadow = el.attachShadow({ mode: 'closed' });
   const style = document.createElement('style');
   style.textContent = TOAST_CSS;

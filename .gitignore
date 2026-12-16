@@ -28,6 +28,10 @@ web-ext.config.ts
 # signing keys (never commit)
 .keys/
 *.pem
+*.key
+*.p12
+*.der
+.npmrc
 .env
 .env.*
 !.env.example

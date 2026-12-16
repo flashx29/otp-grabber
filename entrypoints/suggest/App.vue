@@ -4,6 +4,7 @@
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import type { CodesResult, FoundCode } from '@/utils/codes';
 import { senderMatchesSite } from '@/utils/extract';
+import { CONFIRM_MS, STEADY_MS } from '@/utils/guard';
 import { getRemoteConfig, numbers } from '@/utils/remoteConfig';
 import type { DomainRules } from '@/utils/extract';
 import MailIcon from '../popup/MailIcon.vue';
@@ -80,8 +81,17 @@ let watcher: IntersectionObserver | undefined;
 // A code from a different site's sender asks first (it might be a look-alike site).
 const confirmFill = ref<(FoundCode & { matched: boolean }) | null>(null);
 
+// A click right after the list or the question changed was probably aimed at what was there
+// before. (The content script does the same when the whole dropdown moves on the page.)
+let listAt = performance.now();
+let askedAt = 0;
+watch(() => items.value.map((c) => c.id).join(), () => (listAt = performance.now()));
+watch(confirmFill, () => (askedAt = performance.now()));
+
 function fill(c: FoundCode & { matched: boolean }, confirmed = false) {
   // A page could hide or cover this menu and trick a click into it: fill nothing then.
+  const now = performance.now();
+  if (confirmed ? now - askedAt < CONFIRM_MS : now - listAt < STEADY_MS) return;
   if (!inFront) return send({ type: 'otpg:inlineHidden' });
   if (!c.matched && !confirmed) {
     confirmFill.value = c;

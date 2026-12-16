@@ -6,10 +6,12 @@
 | `screenshot-2.png` | 1280×800 | Inline "Suggest codes in fields" dropdown under a code field (fake "Northwind" login page) |
 | `screenshot-3.png` | 1280×800 | Right-click menu "Fill code with OTP Grabber" + Alt+Shift+O / ⌥⇧O |
 | `screenshot-4.png` | 1280×800 | Works with Gmail and Outlook (no extra login for Gmail) + popup with an Outlook account |
-| `screenshot-5.png` | 1280×800 | Privacy: codes never leave your browser, sender must match the site |
+| `screenshot-5.png` | 1280×800 | Privacy: codes never leave your browser, asks first when the sender doesn't match the site |
 | `promo-small-440x280.png` | 440×280 | Small promo tile: logo + name + tagline |
 
 1280×800 works for both the Chrome Web Store and Firefox Add-ons.
+
+The listing text is in `DESCRIPTION.txt`.
 
 ## Source
 

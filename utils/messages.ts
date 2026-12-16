@@ -1,7 +1,7 @@
 import type { RemoteConfig } from './remoteConfig';
 
 /** Answer of a content script to a fill request. */
-export type FillResult = { ok: boolean; reason?: 'noField' | 'rejected' | 'hidden' };
+export type FillResult = { ok: boolean; reason?: 'noField' | 'rejected' | 'hidden' | 'early' };
 
 /** What content scripts need to know; they can't read the extension's storage themselves. */
 export type PageInfo = { config: RemoteConfig; blocked: string[] };

@@ -90,12 +90,23 @@ describe('baseDomain / senderMatchesSite', () => {
     expect(senderMatchesSite('noreply@github.com', 'github.io')).toBe(false); // vanity endings
     expect(senderMatchesSite('noreply@github.com', 'github.co')).toBe(false);
     expect(senderMatchesSite('noreply@github.com', 'github.ai')).toBe(false);
+    expect(senderMatchesSite('noreply@github.com', 'github.pw')).toBe(false);
     expect(senderMatchesSite('service@paypal.com', 'paypal.com.ro')).toBe(false);
     expect(senderMatchesSite('noreply@ing.com', 'ing.ro')).toBe(false); // name too short
     expect(senderMatchesSite('noreply@example.com', 'example.github.io')).toBe(false); // shared host
     expect(senderMatchesSite('security@github-verify.com', 'github.com')).toBe(false);
     expect(senderMatchesSite('noreply@github.com', undefined)).toBe(false);
     expect(senderMatchesSite('broken', 'github.com')).toBe(false);
+  });
+  it('reads the sender domain after the last @', () => {
+    expect(senderMatchesSite('"a@github.com"@evil.com', 'github.com')).toBe(false);
+    expect(senderMatchesSite('"a@github.com"@evil.com', 'evil.com')).toBe(true);
+  });
+  it('keeps pages anyone can make apart from the company that hosts them', () => {
+    expect(senderMatchesSite('no-reply@google.com', 'accounts.google.com')).toBe(true);
+    expect(senderMatchesSite('no-reply@google.com', 'docs.google.com')).toBe(false);
+    expect(senderMatchesSite('no-reply@tumblr.com', 'www.tumblr.com')).toBe(true);
+    expect(senderMatchesSite('no-reply@tumblr.com', 'evil.tumblr.com')).toBe(false);
   });
 });
 

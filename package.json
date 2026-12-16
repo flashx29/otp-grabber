@@ -1,6 +1,6 @@
 {
   "name": "otp-grabber",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Autofill OTP and 2FA codes from Gmail and Outlook",
   "license": "GPL-3.0-only",

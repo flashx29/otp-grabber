@@ -1,0 +1,37 @@
+OTP Grabber fills in one-time verification codes from your email, so you don't have to open your inbox, find the message and copy the code.
+
+When a website asks for a code, OTP Grabber finds it in your recent emails and shows it right under the code field. One click and it's filled in.
+
+HOW IT WORKS
+• Dropdown on code fields: click into a code field and your latest codes appear underneath. Pick one to fill it.
+• Popup: click the toolbar icon to see recent codes, then Fill or Copy.
+• Right-click any field and choose "Fill code with OTP Grabber".
+• Keyboard shortcut: Alt+Shift+O (⌥⇧O on Mac) fills the newest code. If the email hasn't arrived yet, OTP Grabber waits for it.
+• Works with split code boxes (one box per digit) and with fields inside pop-up windows.
+
+GMAIL AND OUTLOOK
+• Gmail: no extra sign-in. If you're signed in to Gmail in this browser, it just works, including multiple Gmail accounts.
+• Outlook, Hotmail, Live and Microsoft 365: connect with Microsoft's own sign-in window. OTP Grabber never sees your password. Codes that land in Junk are found too.
+
+SAFE BY DESIGN
+• Codes and emails stay private. They are read in your browser and never sent to us or anyone else.
+• Read-only: OTP Grabber never sends, deletes or changes anything in your mailbox.
+• It only looks at recent emails (the last 10 minutes): the sender, subject and short preview. Outlook previews are cut short, so for longer Outlook emails it reads the text too.
+• Sender check: if a code came from a different website than the one you're on, OTP Grabber asks before filling it.
+• Websites can't read the codes in the dropdown. A code enters a page only when you pick it, and clicks are ignored if the page hides or moves the dropdown.
+• After you copy a code, the clipboard is cleared a minute later (you can turn this off).
+• No ads, no analytics, no tracking.
+
+OPEN SOURCE
+• The full source code is public under the GPL-3.0 license, so anyone can check what it does: https://github.com/flashx29/otp-grabber
+
+YOU'RE IN CONTROL
+• Turn the dropdown off everywhere, or only on sites you choose ("Never on this site").
+• Pause or disconnect any email account at any time.
+
+PERMISSIONS, IN SHORT
+• Access to websites: to read your Gmail feed and to show the dropdown on code fields.
+• Identity: only for the optional Outlook sign-in.
+• Storage, alarms, clipboard: to keep your settings, check for new codes and clear copied codes.
+
+Works with sites that send codes by email, for example shops, banks, social networks and work tools. Codes sent by SMS or authenticator apps can't be read.

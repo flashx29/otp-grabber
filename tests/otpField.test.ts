@@ -9,7 +9,7 @@ function input(html: string) {
 describe('otpScore', () => {
   const OTP: [string, string][] = [
     ['autocomplete', '<input autocomplete="one-time-code">'],
-    ['the example from the brief', '<input id="otp-code-input" name="otpCode" type="tel" maxlength="8" pattern="\\d{8}">'],
+    ['8-digit code field with a pattern', '<input id="otp-code-input" name="otpCode" type="tel" maxlength="8" pattern="\\d{8}">'],
     ['verification code label', '<label for="c">Verification code</label><input id="c">'],
     ['aria-label', '<input aria-label="Enter 2FA code" inputmode="numeric">'],
     ['Romanian', '<label for="c">Cod de verificare</label><input id="c" maxlength="6">'],
