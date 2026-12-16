@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+body{background:
+  radial-gradient(900px 600px at -5% -10%, rgba(242,101,34,.5), transparent 60%),
+  radial-gradient(700px 500px at 110% 110%, rgba(253,176,34,.2), transparent 60%), var(--ink)}
+.win{left:40px;top:64px;width:700px;height:672px;background:#F5F6FA}
+.card{position:absolute;left:110px;top:90px;width:480px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(20,24,40,.08),0 0 0 1px #E6E8EF;padding:36px 32px 32px}
+.card h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:28px 0 8px}
+.card p{margin:0 0 26px;color:#5B6070;font-size:16px;line-height:1.5}
+.menu{position:absolute;left:340px;top:396px;width:300px;background:#F8F8FA;border-radius:10px;padding:6px;
+  box-shadow:0 20px 50px rgba(10,12,20,.35),0 0 0 1px rgba(0,0,0,.12);font:400 15px/1 Inter,system-ui;color:#1F2330}
+.mi{height:30px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:6px}
+.mi.dim{color:#A0A4AF}
+.sep{height:1px;background:#DDDEE3;margin:5px 8px}
+.mi.hot{background:var(--orange);color:#fff;font-weight:600;height:36px}
+.mi img{width:18px;height:18px;border-radius:4px;background:#fff}
+.cursor{position:absolute;left:560px;top:418px}
+.right{position:absolute;left:800px;top:0;bottom:0;width:420px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+h1{font-size:60px}
+.keys{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--dim)}
+.mac{color:var(--dim);font-size:17px;font-weight:600}
+.mac b{color:var(--light);font-size:20px;letter-spacing:4px;margin-left:6px}
+</style></head><body>
+<div class="win">
+  <div class="bar"><div class="dots"><i></i><i></i><i></i></div>
+    <div class="url"><svg width="12" height="14" viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7" rx="2" fill="#6B7080"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#6B7080" stroke-width="1.6" fill="none"/></svg>northwind.example/login/verify</div>
+    <div class="otherext"></div><div class="exticon"><img src="assets/logo-small.svg" alt=""></div>
+  </div>
+  <div class="card site">
+    <div class="slogo"><b></b>Northwind</div>
+    <h2>Confirm it’s you</h2>
+    <p>Enter the verification code we sent to your email.</p>
+    <div class="label">Verification code</div>
+    <div class="field"><span class="caret"></span><span class="ph">6-digit code</span></div>
+    <div style="height:28px"></div>
+    <div class="btn">Continue</div>
+  </div>
+</div>
+<div class="menu">
+  <div class="mi">Emoji &amp; Symbols</div>
+  <div class="sep"></div>
+  <div class="mi dim">Undo</div><div class="mi dim">Redo</div>
+  <div class="sep"></div>
+  <div class="mi dim">Cut</div><div class="mi dim">Copy</div><div class="mi">Paste</div><div class="mi dim">Select All</div>
+  <div class="sep"></div>
+  <div class="mi hot"><img src="assets/logo-small.svg" alt="">Fill code with OTP Grabber</div>
+  <div class="sep"></div>
+  <div class="mi">Inspect</div>
+</div>
+<svg class="cursor" style="left:600px;top:640px" width="26" height="34" viewBox="0 0 26 34"><path d="M2 2 L2 27 L8.5 21 L13 31.5 L17.5 29.5 L13 19.5 L22 19.5 Z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+<div class="right">
+  <div class="brandtag"><img src="assets/logo-small.svg" alt="">OTP Grabber</div>
+  <h1>Right-click.<br><em>Filled.</em></h1>
+  <p class="sub">Right-click any code field and choose <b style="color:var(--light)">Fill code with OTP Grabber</b> — or skip the mouse and use the shortcut.</p>
+  <div class="keys"><span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">O</span></div>
+  <div class="mac">On Mac:<b>⌥⇧O</b></div>
+</div>
+</body></html>

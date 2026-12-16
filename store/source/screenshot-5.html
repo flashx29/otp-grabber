@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+body{background:
+  radial-gradient(1000px 520px at 50% -18%, rgba(242,101,34,.5), transparent 65%),
+  radial-gradient(600px 400px at 110% 110%, rgba(253,176,34,.14), transparent 60%), var(--ink)}
+.top{position:absolute;left:0;right:0;top:66px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+h1{font-size:64px}
+.top .sub{max-width:760px}
+.panels{position:absolute;left:72px;right:72px;top:326px;display:grid;grid-template-columns:1.45fr 1fr;gap:24px}
+.p{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:30px 30px 18px}
+.p h3{margin:0 0 6px;font-size:26px;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+.p h3 .b{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--orange),var(--amber));display:grid;place-items:center}
+.p > p{margin:0 0 22px;color:var(--dim);font-size:17px;font-weight:500;line-height:1.45}
+.row{display:grid;grid-template-columns:1fr 26px auto;align-items:center;gap:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.from{font-size:13px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.addr{font:600 17px/1.3 ui-monospace,Menlo,monospace;color:var(--light);margin-top:4px}
+.addr .bad{color:#FDB022}
+.arrow{color:#6E6E7C;font-size:22px;text-align:center}
+.siteb{font:600 16px ui-monospace,Menlo,monospace;background:#fff;color:#1F2330;padding:9px 12px;border-radius:9px}
+.res{grid-column:1/-1;font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px}
+.ok{color:#4ADE80}.no{color:#FDB022}
+ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:18px}
+li{display:flex;gap:14px;align-items:flex-start;font-size:19px;font-weight:600;line-height:1.35}
+li i{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(242,101,34,.18);color:var(--orange);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:16px}
+li span small{display:block;color:var(--dim);font-weight:500;font-size:16px;margin-top:3px}
+</style></head><body>
+<div class="top">
+  <div class="pill">🔒 Private by design</div>
+  <h1>Codes <em>never leave</em> your browser</h1>
+  <p class="sub">OTP Grabber reads your codes and fills them in locally. And it won’t be fooled by a look-alike site.</p>
+</div>
+<div class="panels">
+  <div class="p">
+    <h3><span class="b"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M10 1 L18 4 V10 C18 15 14.5 19 10 21 C5.5 19 2 15 2 10 V4 Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 11 L9 14 L14 8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Only fills when the sender matches the site</h3>
+    <p>Before auto-filling, OTP Grabber checks that the email came from the site you’re signing in to.</p>
+    <div class="row">
+      <div><div class="from">Email from</div><div class="addr">noreply@northwind.example</div></div>
+      <div class="arrow">→</div><div class="siteb">northwind.example</div>
+      <div class="res ok">✓ Sender matches — code is filled</div>
+    </div>
+    <div class="row">
+      <div><div class="from">Email from</div><div class="addr">noreply@<span class="bad">northwind-login.example</span></div></div>
+      <div class="arrow">→</div><div class="siteb">northwind.example</div>
+      <div class="res no">⚠ Different site — not auto-filled, flagged for you</div>
+    </div>
+  </div>
+  <div class="p">
+    <h3><span class="b"><svg width="20" height="22" viewBox="0 0 20 22"><rect x="2" y="9" width="16" height="12" rx="3" fill="#fff"/><path d="M5.5 9.5 V6.5 a4.5 4.5 0 0 1 9 0 V9.5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span>Stays on your device</h3>
+    <p>Nothing to sign up for, nothing stored in the cloud.</p>
+    <ul>
+      <li><i>✓</i><span>Read and filled in your browser<small>Codes are found and used locally.</small></span></li>
+      <li><i>✓</i><span>Never sent to us or anyone else<small>Your codes and emails stay private.</small></span></li>
+      <li><i>✓</i><span>No new account needed<small>Gmail uses the session you already have.</small></span></li>
+    </ul>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,3 @@
+/* Popup only (style.css is shared with the dropdown, which must fill its own frame).
+   Fixed width + stable scrollbar gutter: stops Chrome's popup from resizing in a loop. */
+html { width: 360px; overflow-x: hidden; scrollbar-gutter: stable; }

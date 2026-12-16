@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.left{position:absolute;left:72px;top:0;bottom:0;width:520px;display:flex;flex-direction:column;justify-content:center;gap:28px}
+h1{font-size:68px}
+.feats{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.feat{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;color:#DADAE3}
+.feat i{width:28px;height:28px;border-radius:8px;background:rgba(242,101,34,.18);display:grid;place-items:center;color:var(--orange);font-style:normal;font-weight:900;font-size:16px}
+.win{left:612px;top:64px;width:628px;height:780px}
+.page{padding:60px 0 0 60px;opacity:.5}
+.popup{left:790px;top:126px}
+.popup iframe{width:360px}
+</style></head><body>
+<div class="left">
+  <div class="brandtag"><img src="assets/logo-small.svg" alt="">OTP Grabber</div>
+  <h1>Your login codes, <em>filled in one click</em></h1>
+  <p class="sub">OTP Grabber finds one-time codes in your Gmail or Outlook inbox and fills them into the login form for you.</p>
+  <div class="feats">
+    <div class="feat"><i>✓</i>No copy-pasting from your inbox</div>
+    <div class="feat"><i>✓</i>Gmail works instantly — no extra login</div>
+    <div class="feat"><i>✓</i>Codes never leave your browser</div>
+  </div>
+</div>
+<div class="win">
+  <div class="bar"><div class="dots"><i></i><i></i><i></i></div>
+    <div class="url"><svg width="12" height="14" viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7" rx="2" fill="#6B7080"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#6B7080" stroke-width="1.6" fill="none"/></svg>northwind.example/login/verify</div>
+    <div class="otherext"></div><div class="exticon on"><img src="assets/logo-small.svg" alt=""></div><div style="width:6px"></div>
+  </div>
+  <div class="page site">
+    <div class="slogo"><b></b>Northwind</div>
+    <div style="font-size:26px;font-weight:800;margin:40px 0 10px">Check your email</div>
+    <div style="color:#6B7080;font-size:16px;margin-bottom:24px">Enter the 6-digit code we sent you.</div>
+    <div class="field" style="width:200px"><span class="caret"></span></div>
+  </div>
+</div>
+<div class="popup" data-scale="1.2"><iframe src="mock/popup.html"></iframe></div>
+<script src="fit.js"></script>
+</body></html>

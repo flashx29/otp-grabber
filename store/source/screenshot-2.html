@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.left{position:absolute;left:72px;top:0;bottom:0;width:440px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+h1{font-size:56px}
+.win{left:556px;top:56px;width:684px;height:690px;background:#F5F6FA}
+.card{position:absolute;left:102px;top:80px;width:480px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(20,24,40,.08),0 0 0 1px #E6E8EF;padding:36px 32px 32px}
+.card h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:28px 0 8px}
+.card p{margin:0 0 26px;color:#5B6070;font-size:16px;line-height:1.5}
+.dd{position:absolute;left:134px;top:438px;width:414px;height:290px;filter:drop-shadow(0 18px 30px rgba(20,24,40,.22))}
+.dd iframe{border:0;width:360px;height:252px;transform:scale(1.15);transform-origin:0 0;background:transparent}
+.tip{position:absolute;left:30px;top:-2px;color:#9AA0AE}
+</style></head><body>
+<div class="left">
+  <div class="brandtag"><img src="assets/logo-small.svg" alt="">OTP Grabber</div>
+  <h1>Codes appear <em>right in the field</em></h1>
+  <p class="sub">Click a verification-code field and OTP Grabber suggests your latest codes — just like a password manager. Pick one to fill it.</p>
+  <div><span class="pill">On by default · turn it off any time in Settings</span></div>
+</div>
+<div class="win">
+  <div class="bar"><div class="dots"><i></i><i></i><i></i></div>
+    <div class="url"><svg width="12" height="14" viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7" rx="2" fill="#6B7080"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="#6B7080" stroke-width="1.6" fill="none"/></svg>northwind.example/login/verify</div>
+    <div class="otherext"></div><div class="exticon"><img src="assets/logo-small.svg" alt=""></div>
+  </div>
+  <div class="card site">
+    <div class="slogo"><b></b>Northwind</div>
+    <h2>Two-step verification</h2>
+    <p>Enter the verification code we sent to your email.</p>
+    <div class="label">Verification code</div>
+    <div class="field"><span class="caret"></span><span class="ph">6-digit code</span></div>
+    <div style="height:236px"></div>
+    <div class="btn">Verify</div>
+  </div>
+</div>
+<div class="dd" style="left:690px;top:406px"><iframe src="mock/suggest.html?n=2" allowtransparency="true"></iframe></div>
+</body></html>
